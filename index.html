@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -415,4 +414,1129 @@
     <!-- DIAGNOSTICO INTERACTIVO DE PIEL -->
     <section id="diagnostico" class="py-20 px-6 bg-[#F7F5F2] border-b border-[#D8D1C7]">
         <div class="max-w-3xl mx-auto text-center">
-            <span class="text-xs uppercase tracking-[0.3em] text-[#4A3E35] font-bold block mb-2">Asesoría Personali
+            <span class="text-xs uppercase tracking-[0.3em] text-[#4A3E35] font-bold block mb-2">Asesoría Personalizada</span>
+            <h2 class="text-3xl md:text-4xl serif italic mb-4">¿No sabes qué elegir?</h2>
+            <p class="text-base text-description mb-10 max-w-xl mx-auto">Responde estas 2 preguntas rápidas y descubre el protocolo ideal diseñado para lo que tu piel necesita hoy.</p>
+
+            <div id="quiz-box" class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border-2 border-[#D8D1C7] text-left">
+                <!-- Paso 1 del Quiz -->
+                <div id="quiz-step-1">
+                    <p class="text-xs uppercase tracking-widest text-[#4A3E35] font-bold mb-2">Pregunta 1 de 2</p>
+                    <h3 class="text-2xl serif italic mb-6">¿Qué zona o necesidad quieres priorizar hoy?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button onclick="selectQuizZone('facial')" class="p-5 rounded-xl border-2 border-[#D8D1C7] hover:border-[#4A3E35] hover:bg-[#F7F5F2] transition-all text-left">
+                            <span class="text-base font-bold text-black block mb-1.5">✨ Rostro Luminoso y Limpio</span>
+                            <span class="text-sm text-muted-dark">Poros, puntos negros, deshidratación o falta de brillo.</span>
+                        </button>
+                        <button onclick="selectQuizZone('manchas')" class="p-5 rounded-xl border-2 border-[#D8D1C7] hover:border-[#4A3E35] hover:bg-[#F7F5F2] transition-all text-left">
+                            <span class="text-base font-bold text-black block mb-1.5">🎯 Manchas, Acné o Líneas</span>
+                            <span class="text-sm text-muted-dark">Melasma, brotes activos o signos de expresión.</span>
+                        </button>
+                        <button onclick="selectQuizZone('mirada')" class="p-5 rounded-xl border-2 border-[#D8D1C7] hover:border-[#4A3E35] hover:bg-[#F7F5F2] transition-all text-left">
+                            <span class="text-base font-bold text-black block mb-1.5">💋 Mirada Fresca y Labios</span>
+                            <span class="text-sm text-muted-dark">Ojeras oscuras, párpados cansados o labios resecos.</span>
+                        </button>
+                        <button onclick="selectQuizZone('cuerpo')" class="p-5 rounded-xl border-2 border-[#D8D1C7] hover:border-[#4A3E35] hover:bg-[#F7F5F2] transition-all text-left">
+                            <span class="text-base font-bold text-black block mb-1.5">🌺 Relajación y Cuerpo</span>
+                            <span class="text-sm text-muted-dark">Estrés muscular, piernas cansadas, estrías o moldeo.</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paso 2 del Quiz -->
+                <div id="quiz-step-2" class="hidden fade-in">
+                    <button onclick="resetQuiz()" class="text-xs text-[#4A3E35] font-bold uppercase tracking-wider mb-3 inline-block py-1">&larr; Volver atrás</button>
+                    <p class="text-xs uppercase tracking-widest text-[#4A3E35] font-bold mb-2">Pregunta 2 de 2</p>
+                    <h3 id="quiz-q2-title" class="text-2xl serif italic mb-6">¿Cómo describirías tu objetivo principal?</h3>
+                    <div id="quiz-q2-options" class="grid grid-cols-1 gap-3.5">
+                        <!-- Opciones dinámicas -->
+                    </div>
+                </div>
+
+                <!-- Resultado del Quiz -->
+                <div id="quiz-result" class="hidden fade-in text-center py-4">
+                    <span class="inline-block bg-[#F7F5F2] text-[#4A3E35] border border-[#D8D1C7] text-xs uppercase tracking-[0.2em] font-bold px-4 py-1.5 rounded-full mb-4">Tu Protocolo Ideal</span>
+                    <h3 id="quiz-res-title" class="text-2xl md:text-3xl serif italic mb-2 text-black">Nombre del Tratamiento</h3>
+                    <p id="quiz-res-price" class="text-2xl font-bold text-[#4A3E35] mb-4">$ 0</p>
+                    <p id="quiz-res-desc" class="text-base text-description max-w-md mx-auto mb-8 leading-relaxed">Explicación personalizada.</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-3">
+                        <a id="quiz-res-wa" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-primary-button">
+                            Reservar este protocolo
+                        </a>
+                        <button onclick="resetQuiz()" class="text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-full border-2 border-[#D8D1C7] hover:border-black transition-all">
+                            Repetir Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú Principal -->
+    <section id="menu" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-[0.3em] text-[#4A3E35] font-bold block mb-2">Carta de Servicios</span>
+                <h2 class="text-3xl md:text-4xl serif italic">Explora Nuestros Protocolos</h2>
+                <p class="text-sm text-muted-dark mt-2">Toca cualquier servicio para ver detalles o usa <strong>"+ Agregar"</strong> para armar tu cotización.</p>
+            </div>
+            
+            <!-- Navegación de Categorías -->
+            <div role="tablist" aria-label="Categorías de tratamientos" class="flex justify-center gap-5 md:gap-10 mb-16 flex-wrap">
+                <button role="tab" aria-selected="true" onclick="showCategory('combos')" id="tab-combos" class="category-tab active text-xs md:text-sm uppercase tracking-widest">✨ Combos</button>
+                <button role="tab" aria-selected="false" onclick="showCategory('faciales')" id="tab-faciales" class="category-tab text-xs md:text-sm uppercase tracking-widest">Faciales</button>
+                <button role="tab" aria-selected="false" onclick="showCategory('otros')" id="tab-otros" class="category-tab text-xs md:text-sm uppercase tracking-widest">Otros (Ojos/Labios)</button>
+                <button role="tab" aria-selected="false" onclick="showCategory('corporales')" id="tab-corporales" class="category-tab text-xs md:text-sm uppercase tracking-widest">Corporales</button>
+                <button role="tab" aria-selected="false" onclick="showCategory('masajes')" id="tab-masajes" class="category-tab text-xs md:text-sm uppercase tracking-widest">Masajes</button>
+                <button role="tab" aria-selected="false" onclick="showCategory('epilacion')" id="tab-epilacion" class="category-tab text-xs md:text-sm uppercase tracking-widest">Depilación</button>
+            </div>
+
+            <div id="content-area">
+                
+                <!-- SECCIÓN COMBOS -->
+                <div id="cat-combos" class="service-category fade-in">
+                    <div class="text-center mb-12">
+                        <h3 class="text-3xl serif italic mb-2">Combos Recomendados</h3>
+                        <p class="text-xs text-muted-dark uppercase tracking-widest font-semibold">Resultados integrales para tu piel</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="combo-card p-8 shadow-sm rounded-xl" data-name="Combo Luminosidad Anti-Edad" data-price="90000">
+                            <div class="flex justify-between items-start gap-3 mb-4">
+                                <h4 class="font-bold text-lg uppercase tracking-tight">Combo Luminosidad Anti-Edad</h4>
+                                <span class="text-price text-xl">$ 90.000</span>
+                            </div>
+                            <ul class="text-sm text-description space-y-2 mb-6 font-semibold">
+                                <li>• Limpieza con ampolla</li>
+                                <li>• Porcelanización</li>
+                            </ul>
+                            <div class="border-t border-[#D8D1C7] pt-3 mt-4">
+                                <span class="text-xs font-bold text-black block mb-1">🎯 RECOMENDADO PARA:</span>
+                                <p class="text-sm text-muted-dark">Pieles opacas, apagadas, maduras o con signos tempranos de envejecimiento que buscan luminosidad y firmeza al instante.</p>
+                            </div>
+                        </div>
+                        <div class="combo-card p-8 shadow-sm rounded-xl" data-name="Combo Reafirmante" data-price="110000">
+                            <div class="flex justify-between items-start gap-3 mb-4">
+                                <h4 class="font-bold text-lg uppercase tracking-tight">Combo Reafirmante</h4>
+                                <span class="text-price text-xl">$ 110.000</span>
+                            </div>
+                            <ul class="text-sm text-description space-y-2 mb-6 font-semibold">
+                                <li>• Limpieza + hidratación</li>
+                                <li>• Levantamiento de párpados</li>
+                            </ul>
+                            <div class="border-t border-[#D8D1C7] pt-3 mt-4">
+                                <span class="text-xs font-bold text-black block mb-1">🎯 RECOMENDADO PARA:</span>
+                                <p class="text-sm text-muted-dark">Miradas cansadas, párpados con flacidez leve y rostros deshidratados que desean un efecto de elevación y frescura natural.</p>
+                            </div>
+                        </div>
+                        <div class="combo-card p-8 shadow-sm rounded-xl" data-name="Combo Nutrición Anti-Edad" data-price="125000">
+                            <div class="flex justify-between items-start gap-3 mb-4">
+                                <h4 class="font-bold text-lg uppercase tracking-tight">Combo Nutrición Anti-Edad</h4>
+                                <span class="text-price text-xl">$ 125.000</span>
+                            </div>
+                            <ul class="text-sm text-description space-y-2 mb-6 font-semibold">
+                                <li>• Nutrición dérmica</li>
+                                <li>• Hidratación profunda de labios</li>
+                            </ul>
+                            <div class="border-t border-[#D8D1C7] pt-3 mt-4">
+                                <span class="text-xs font-bold text-black block mb-1">🎯 RECOMENDADO PARA:</span>
+                                <p class="text-sm text-muted-dark">Pieles maduras, secas, agrietadas o desnutridas que necesitan recuperar vitalidad celular e hidratar intensamente labios y rostro.</p>
+                            </div>
+                        </div>
+                        <div class="combo-card p-8 shadow-sm rounded-xl border-[#B89B72]" data-name="Combo Piel Radiante" data-price="95000">
+                            <div class="flex justify-between items-start gap-3 mb-4">
+                                <h4 class="font-bold text-lg uppercase tracking-tight">Combo Piel Radiante</h4>
+                                <span class="text-price text-xl">$ 95.000</span>
+                            </div>
+                            <ul class="text-sm text-description space-y-2 mb-6 font-semibold">
+                                <li>• Limpieza + hidratación</li>
+                                <li>• Hidratación profunda de labios</li>
+                            </ul>
+                            <div class="border-t border-[#D8D1C7] pt-3 mt-4">
+                                <span class="text-xs font-bold text-black block mb-1">🎯 RECOMENDADO PARA:</span>
+                                <p class="text-sm text-muted-dark">Mantenimiento mensual general. Excelente para todo tipo de piel que busca un rostro limpio, suave y labios perfectamente hidratados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN FACIALES -->
+                <div id="cat-faciales" class="service-category hidden fade-in">
+                    <div class="text-center mb-12">
+                        <span class="text-xs font-bold tracking-widest bg-[#4A3E35] text-white px-6 py-2.5 rounded-full uppercase">Duración estimada: 1.5h - 2.5h</span>
+                    </div>
+                    <div class="space-y-16">
+                        <!-- Protocolos Faciales -->
+                        <div>
+                            <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-6 border-b-2 border-[#4A3E35] pb-2 font-bold">🪄 Protocolos Faciales</h4>
+                            <div class="grid gap-2">
+                                <div class="service-card py-6 px-4" data-name="Limpieza facial de mantenimiento" data-price="55000">
+                                    <div class="flex justify-between items-start gap-3">
+                                        <div>
+                                            <p class="text-base md:text-lg font-bold text-black">Limpieza facial de mantenimiento</p>
+                                            <p class="text-sm text-muted-dark italic mt-1">👉 Higienización suave, renovación superficial y frescura sin extracción profunda</p>
+                                        </div>
+                                        <span class="text-price text-lg">$ 55.000</span>
+                                    </div>
+                                    <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Pieles cuidadas que buscan mantener su luminosidad y equilibrio regular entre sesiones profundas.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Hidratación + ampolla" data-price="60000">
+                                    <div class="flex justify-between items-start gap-3">
+                                        <div><p class="text-base md:text-lg font-bold text-black">Hidratación + ampolla</p><p class="text-sm text-muted-dark italic mt-1">👉 Nutrición profunda y brillo natural</p></div>
+                                        <span class="text-price text-lg">$ 60.000</span>
+                                    </div>
+                                    <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel opaca, apagada o fatigada que requiere un estímulo rápido de vitalidad.</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Protocolos Avanzados -->
+                        <div>
+                            <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-6 border-b-2 border-[#4A3E35] pb-2 font-bold">💎 Protocolos Avanzados (A mayor profundidad)</h4>
+                            <div class="grid gap-2">
+                                <div class="service-card py-6 px-4" data-name="Limpieza profunda avanzada" data-price="60000">
+                                    <div class="flex justify-between items-start gap-3">
+                                        <div><p class="text-base md:text-lg font-bold text-black">Limpieza profunda avanzada</p><p class="text-sm text-muted-dark italic mt-1">👉 Higiene profunda con extracción completa y protocolo detallado</p></div>
+                                        <span class="text-price text-lg">$ 60.000</span>
+                                    </div>
+                                    <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel con exceso de grasa, comedones frecuentes o poros obstruidos.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Limpieza + hidratación avanzada" data-price="65000">
+                                    <div class="flex justify-between items-start gap-3">
+                                        <div><p class="text-base md:text-lg font-bold text-black">Limpieza + hidratación avanzada</p><p class="text-sm text-muted-dark italic mt-1">👉 Mejora la textura y aporta luminosidad superior</p></div>
+                                        <span class="text-price text-lg">$ 65.000</span>
+                                    </div>
+                                    <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Todo tipo de piel que busque una renovación estética general.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Hidratación + velo avanzado" data-price="65000">
+                                    <div class="flex justify-between items-start gap-3">
+                                        <div><p class="text-base md:text-lg font-bold text-black">Hidratación + velo avanzado</p><p class="text-sm text-muted-dark italic mt-1">👉 Potente efecto calmante, descongestivo y reparador</p></div>
+                                        <span class="text-price text-lg">$ 65.000</span>
+                                    </div>
+                                    <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel sensible, reactiva, con rojeces o estresada.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Hidratación + ampolla avanzada" data-price="70000">
+                                    <div class="flex justify-between items-start gap-3">
+                                        <div><p class="text-base md:text-lg font-bold text-black">Hidratación + ampolla avanzada</p><p class="text-sm text-muted-dark italic mt-1">👉 Regenera, revitaliza y repara desde las capas internas</p></div>
+                                        <span class="text-price text-lg">$ 70.000</span>
+                                    </div>
+                                    <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel madura, marchita o severamente deshidratada.</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Especializados -->
+                        <div>
+                            <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-6 border-b-2 border-[#4A3E35] pb-2 font-bold">✨ Tratamientos Especializados</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
+                                <div class="service-card py-6 px-4" data-name="Acné activo" data-price="70000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base font-bold text-black">Acné activo</span>
+                                        <span class="text-price text-lg">$ 70.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-1.5">👉 Reduce brotes y controla grasa.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel acneica o seborreica.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Melasma" data-price="85000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base font-bold text-black">Melasma</span>
+                                        <span class="text-price text-lg">$ 85.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-1.5">👉 Atenúa manchas superficiales.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel con hiperpigmentación solar u hormonal.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Melasma avanzado" data-price="90000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base font-bold text-black">Melasma avanzado</span>
+                                        <span class="text-price text-lg">$ 90.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-1.5">👉 Trata manchas profundas y rebeldes.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Casos severos con manchas de años de evolución.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Nutrición dérmica" data-price="70000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base font-bold text-black">Nutrición dérmica</span>
+                                        <span class="text-price text-lg">$ 70.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-1.5">👉 Regenera y fortalece la barrera epidérmica.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel dañada por químicos, reseca o descamada.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Porcelanización" data-price="60000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base font-bold text-black">Porcelanización</span>
+                                        <span class="text-price text-lg">$ 60.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-1.5">👉 Ilumina, pule y suaviza el relieve facial.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel opaca y con tono poco uniforme.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4" data-name="Pasta ácida" data-price="65000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base font-bold text-black">Pasta ácida</span>
+                                        <span class="text-price text-lg">$ 65.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-1.5">👉 Exfoliación química intensa celular.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel engrosada, áspera o con poros abiertos.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-4 md:col-span-2" data-name="Líneas de expresión" data-price="75000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base font-bold text-black">Líneas de expresión</span>
+                                        <span class="text-price text-lg">$ 75.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-1.5">👉 Suaviza arrugas finas y promueve colágeno.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel madura o con líneas de deshidratación gestual evidentes.</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN OTROS (OJOS/LABIOS) -->
+                <div id="cat-otros" class="service-category hidden fade-in">
+                    <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-8 border-b-2 border-[#4A3E35] pb-3 font-bold">💋 Otros Tratamientos</h4>
+                    <div class="grid gap-3">
+                        <div class="service-card py-7 px-6" data-name="Hidratación Profunda de Labios" data-price="45000">
+                            <div class="flex justify-between items-start gap-3">
+                                <div>
+                                    <h5 class="text-lg font-bold uppercase">Hidratación Profunda de Labios</h5>
+                                    <p class="text-sm text-description mt-2 font-medium italic">👉 Protocolo de hidratación profunda y volumen natural</p>
+                                </div>
+                                <span class="text-price text-xl">$ 45.000</span>
+                            </div>
+                            <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Labios resecos, deshidratados, agrietados o con pérdida de volumen leve.</span></p>
+                        </div>
+                        <div class="service-card py-7 px-6" data-name="Ojeras (Micropunción)" data-price="58000">
+                            <div class="flex justify-between items-start gap-3">
+                                <div>
+                                    <h5 class="text-lg font-bold uppercase">Ojeras (Micropunción)</h5>
+                                    <p class="text-sm text-description mt-2 font-medium italic">👉 Reducción de pigmentación y revitalización profunda</p>
+                                </div>
+                                <span class="text-price text-xl">$ 58.000</span>
+                            </div>
+                            <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Ojeras oscuras, deshidratadas, mirada cansada o líneas de expresión periorbiculares.</span></p>
+                        </div>
+                        <div class="service-card py-7 px-6" data-name="Levantamiento de párpados" data-price="45000">
+                            <div class="flex justify-between items-start gap-3">
+                                <div>
+                                    <h5 class="text-lg font-bold uppercase">Levantamiento de párpados</h5>
+                                    <p class="text-sm text-description mt-2 font-medium italic">👉 Reafirma, tonifica y abre la mirada</p>
+                                </div>
+                                <span class="text-price text-xl">$ 45.000</span>
+                            </div>
+                            <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Párpados caídos, flacidez del contorno o miradas con aspecto fatigado.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN CORPORALES -->
+                <div id="cat-corporales" class="service-category hidden fade-in">
+                    <div class="space-y-6">
+                        <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-6 border-b-2 border-[#4A3E35] pb-2 font-bold">Tratamientos Corporales</h4>
+                        
+                        <div class="service-card py-7 px-6" data-name="Estrías con Ácido" data-price="40000">
+                            <div class="flex justify-between items-start gap-3">
+                                <div>
+                                    <h5 class="text-lg font-bold">Estrías con Ácido</h5>
+                                    <p class="text-sm text-description mt-2 font-medium italic">👉 Mejora la elasticidad, textura y tono celular de la piel</p>
+                                </div>
+                                <span class="text-price text-lg">$ 40.000</span>
+                            </div>
+                            <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Estrías recientes (rojizas/violáceas) o visibles de larga duración.</span></p>
+                        </div>
+
+                        <div class="service-card py-7 px-6" data-name="Estrías con Micropunción" data-price="50000">
+                            <div class="flex justify-between items-start gap-3">
+                                <div>
+                                    <h5 class="text-lg font-bold">Estrías con Micropunción</h5>
+                                    <p class="text-sm text-description mt-2 font-medium italic">👉 Abre canales con microagujas controladas para aumentar la producción de colágeno y elastina</p>
+                                </div>
+                                <span class="text-price text-lg">$ 50.000</span>
+                            </div>
+                            <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Estrías blancas o marcadas que requieren una potente regeneración celular profunda para suavizar el relieve de la piel.</span></p>
+                        </div>
+
+                        <div class="service-card py-7 px-6" data-name="Zonas oscuras" data-price="70000">
+                            <div class="flex justify-between items-start gap-3">
+                                <div>
+                                    <h5 class="text-lg font-bold">Zonas oscuras</h5>
+                                    <p class="text-sm text-description mt-2 font-medium italic">👉 Aclara y unifica el tono de la piel con ácidos despigmentantes</p>
+                                </div>
+                                <span class="text-price text-lg">$ 70.000</span>
+                            </div>
+                            <p class="text-sm mt-3 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Pigmentación en axilas, entrepierna u otras áreas corporales.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN MASAJES -->
+                <div id="cat-masajes" class="service-category hidden fade-in">
+                    <div class="space-y-12">
+                        <div>
+                            <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-6 border-b-2 border-[#4A3E35] pb-2 font-bold">💥 Reductores / Moldeadores</h4>
+                            <div class="service-card py-6 px-6" data-name="Masaje Reductor Zona localizada" data-price="60000">
+                                <div class="flex justify-between items-center gap-3">
+                                    <h5 class="text-base md:text-lg font-bold">Zona localizada</h5>
+                                    <span class="text-price text-lg">$ 60.000</span>
+                                </div>
+                                <p class="text-sm text-muted-dark italic mt-1.5">👉 Reduce medidas y moldea.</p>
+                                <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Grasa localizada rebelde al ejercicio o dieta.</span></p>
+                            </div>
+                            <div class="service-card py-6 px-6" data-name="Levantamiento de glúteos" data-price="100000">
+                                <div class="flex justify-between items-center gap-3">
+                                    <h5 class="text-base md:text-lg font-bold">Levantamiento de glúteos</h5>
+                                    <span class="text-price text-lg">$ 100.000</span>
+                                </div>
+                                <p class="text-sm text-muted-dark italic mt-1.5">👉 Reafirma y eleva de manera no invasiva.</p>
+                                <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Flacidez muscular y cutánea leve en glúteos.</span></p>
+                            </div>
+                            <div class="service-card py-6 px-6" data-name="Masaje Anticelulítico" data-price="90000">
+                                <div class="flex justify-between items-center gap-3">
+                                    <h5 class="text-base md:text-lg font-bold">Anticelulítico</h5>
+                                    <span class="text-price text-lg">$ 90.000</span>
+                                </div>
+                                <p class="text-sm text-muted-dark italic mt-1.5">👉 Rompe nódulos grasos y mejora la microcirculación.</p>
+                                <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel de naranja, celulitis y retención de líquidos.</span></p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-6 border-b-2 border-[#4A3E35] pb-2 font-bold">🌺 Relajantes</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
+                                <div class="service-card py-6 px-6" data-name="Masaje Relajante Espalda" data-price="65000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div>
+                                            <span class="text-base md:text-lg font-bold">Espalda</span>
+                                            <span class="text-xs text-muted-dark block font-semibold mt-0.5">⏱️ Duración: 1 hora aprox.</span>
+                                        </div>
+                                        <span class="text-price text-lg">$ 65.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-2">👉 Alivio de tensiones y contracturas.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Estrés acumulado o dolor en zona alta/baja.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-6" data-name="Masaje Relajante Completo" data-price="100000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div>
+                                            <span class="text-base md:text-lg font-bold">Completo</span>
+                                            <span class="text-xs text-muted-dark block font-semibold mt-0.5">⏱️ Duración: 2 horas aprox.</span>
+                                        </div>
+                                        <span class="text-price text-lg">$ 100.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-2">👉 Relajación profunda integral mezclada con terapias alternativas según tu necesidad.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Estrés general, agotamiento mental o insomnio.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-6" data-name="Masaje Piernas cansadas" data-price="65000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div>
+                                            <span class="text-base md:text-lg font-bold">Piernas cansadas</span>
+                                            <span class="text-xs text-muted-dark block font-semibold mt-0.5">⏱️ Duración: 40 min aprox.</span>
+                                        </div>
+                                        <span class="text-price text-lg">$ 65.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-2">👉 Una experiencia diseñada para aliviar la tensión, relajar los músculos y devolverle el equilibrio y bienestar a tus piernas.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Fatiga muscular, pesadez y estrés acumulado diario.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-6" data-name="Chocolaterapia" data-price="100000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base md:text-lg font-bold">Chocolaterapia</span> <span class="text-price text-lg">$ 100.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-2">👉 Masaje de hidratación extrema y aromaterapia.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Piel muy seca, áspera y desnutrida.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-6" data-name="Baño de luna" data-price="110000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base md:text-lg font-bold">Baño de luna</span> <span class="text-price text-lg">$ 110.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-2">👉 Exfoliación intensiva y nutrición corporal.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Pieles opacas o previo a un evento especial.</span></p>
+                                </div>
+                                <div class="service-card py-6 px-6" data-name="Vinoterapia" data-price="130000">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="text-base md:text-lg font-bold">Vinoterapia</span> <span class="text-price text-lg">$ 130.000</span>
+                                    </div>
+                                    <p class="text-sm text-muted-dark italic mt-2">👉 Potente masaje antioxidante celular.</p>
+                                    <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Pieles maduras o que buscan revertir daño ambiental.</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DEPILACIÓN -->
+                <div id="cat-epilacion" class="service-category hidden fade-in">
+                    <h4 class="text-sm uppercase tracking-[0.25em] text-black mb-6 border-b-2 border-[#4A3E35] pb-2 font-bold">Piernas (Cera)</h4>
+                    <div class="space-y-2">
+                        <div class="service-card py-6 px-6" data-name="Depilación Completa Dama" data-price="20000">
+                            <div class="flex justify-between items-center gap-3">
+                                <h5 class="text-base md:text-lg font-bold">Completa Dama</h5>
+                                <span class="text-price text-lg">$ 20.000</span>
+                            </div>
+                            <p class="text-sm text-muted-dark mt-2 italic">👉 Remueve el vello de raíz dejando la piel completamente sedosa.</p>
+                            <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Cuidado personal frecuente.</span></p>
+                        </div>
+                        <div class="service-card py-6 px-6" data-name="Depilación Completa Caballero" data-price="25000">
+                            <div class="flex justify-between items-center gap-3">
+                                <h5 class="text-base md:text-lg font-bold">Completa Caballero</h5>
+                                <span class="text-price text-lg">$ 25.000</span>
+                            </div>
+                            <p class="text-sm text-muted-dark mt-2 italic">👉 Retiro eficiente del vello corporal grueso masculino.</p>
+                            <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Higiene, comodidad y deportistas.</span></p>
+                        </div>
+                        <div class="service-card py-6 px-6" data-name="Depilación Media Pierna Dama" data-price="15000">
+                            <div class="flex justify-between items-center gap-3">
+                                <h5 class="text-base md:text-lg font-bold">Media Pierna Dama</h5>
+                                <span class="text-price text-lg">$ 15.000</span>
+                            </div>
+                            <p class="text-sm text-muted-dark mt-2 italic">👉 Depilación rápida de pantorrillas.</p>
+                            <p class="text-sm mt-2 text-black font-semibold">✅ INDICADO PARA: <span class="font-normal text-muted-dark">Mantenimiento estético intermedio.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Promos y Cumpleaños (Estilo VIP Editorial) -->
+    <section class="py-24 px-8 bg-[#F7F5F2] border-t border-b border-[#D8D1C7]">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl serif italic text-center mb-16 text-black">Beneficios &amp; Cortesías</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="vip-card p-10 rounded-2xl shadow-sm">
+                    <span class="promo-tag absolute top-0 left-0 rounded-br-xl">Cumpleaños VIP</span>
+                    <h3 class="text-2xl serif italic mb-6 mt-3">Tu mes especial</h3>
+                    <p class="text-sm text-description mb-8 font-medium">Celebra con nosotros (presentando tu documento de identidad):</p>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-[#4A3E35]">Cliente Frecuente</h4>
+                            <p class="text-base text-black font-semibold mt-2 underline decoration-[#B89B72] decoration-2 underline-offset-4">Limpieza facial profunda GRATIS + detalle sorpresa 🎁</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-[#4A3E35]">Nuevas Clientas</h4>
+                            <p class="text-base text-black font-semibold mt-2 underline decoration-[#B89B72] decoration-2 underline-offset-4">60% de descuento en tu primer servicio de cumpleaños ✨</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-10 border-2 border-dashed border-[#4A3E35] bg-white rounded-2xl shadow-sm flex flex-col justify-center">
+                    <span class="text-xs uppercase tracking-[0.25em] text-[#4A3E35] font-bold block text-center mb-2">Protocolo a Medida</span>
+                    <h3 class="text-2xl serif italic mb-4 text-center">Tu Experiencia</h3>
+                    <p class="text-base text-black font-medium leading-relaxed text-center">
+                        Al realizar tu abono del 30% recibirás un breve formulario diseñado para conocer mejor tu piel y preparar tu protocolo personalizado antes de tu llegada. ✨🤎
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASOS PARA AGENDAR -->
+    <section class="py-24 px-8 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl serif italic text-center mb-16">Pasos para agendar tu cita</h2>
+            <div class="grid grid-cols-1 gap-10">
+                <div class="flex gap-5 items-start">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4 class="text-base font-bold uppercase mb-2">Elige tu tratamiento</h4>
+                        <p class="text-base text-description leading-relaxed font-medium">
+                            Selecciona el servicio que más se ajuste a tu piel o arma tu combinación ideal. ✨ Cada protocolo será personalizado según tus necesidades.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-5 items-start">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4 class="text-base font-bold uppercase mb-2">Reserva tu cupo</h4>
+                        <p class="text-base text-description leading-relaxed font-medium">
+                            Se requiere un <strong>abono del 30%</strong> del valor del tratamiento para asegurar tu lugar en la agenda y confirmar tu asistencia. 
+                            👉 <span class="italic">En caso de cualquier eventualidad, avísame con antelación para reagendar sin inconvenientes.</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-5 items-start">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4 class="text-base font-bold uppercase mb-2">Formulario de personalización</h4>
+                        <p class="text-base text-description leading-relaxed font-medium">
+                            Una vez realizado el abono, recibirás un breve formulario para conocer mejor tu piel y diseñar tu protocolo a medida.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-5 items-start">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h4 class="text-base font-bold uppercase mb-2">Confirmación final</h4>
+                        <p class="text-base text-description leading-relaxed font-medium">
+                            Con gusto te adjunto los datos para el abono; por favor, confírmame a qué tratamiento te decidiste para dejar todo listo. 🤎💎 ¡Será un placer atenderte!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 p-8 border-2 border-[#D8D1C7] bg-[#F7F5F2] rounded-2xl text-center">
+                <p class="text-sm font-bold uppercase tracking-widest mb-6 text-black">Aceptamos: Efectivo · Transferencia · Tarjeta</p>
+                <a href="https://api.whatsapp.com/send?phone=573168515883&text=Hola%20Heidy%2C%20quisiera%20agendar%20una%20cita%20y%20recibir%20los%20datos%20para%20el%20abono." target="_blank" rel="noopener noreferrer" class="whatsapp-primary-button">
+                    <svg class="w-5 h-5 fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.892 1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Reservar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (Acordeón Desplegable) -->
+    <section class="py-20 px-8 bg-[#F7F5F2] border-t border-[#D8D1C7]">
+        <div class="max-w-3xl mx-auto">
+            <span class="text-xs uppercase tracking-[0.3em] text-[#4A3E35] font-bold block text-center mb-2">Guía para tu Cita</span>
+            <h2 class="text-3xl serif italic text-center mb-12">Preguntas Frecuentes</h2>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-xl border-2 border-[#D8D1C7] overflow-hidden">
+                    <button onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 text-left flex justify-between items-center font-bold text-base text-black">
+                        <span>¿Debo asistir sin maquillaje a mi tratamiento facial?</span>
+                        <span class="faq-chevron transition-transform duration-300 text-[#4A3E35] ml-3" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm md:text-base text-muted-dark leading-relaxed">
+                        <p class="pb-5">Idealmente sí, para aprovechar al máximo el tiempo de tu sesión en el cuidado activo de tu piel. Sin embargo, si vienes de tu trabajo o compromiso, ¡no te preocupes! Iniciamos tu protocolo realizando una higienización suave.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border-2 border-[#D8D1C7] overflow-hidden">
+                    <button onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 text-left flex justify-between items-center font-bold text-base text-black">
+                        <span>¿Qué cuidados debo tener después de un tratamiento con ácidos o micropunción?</span>
+                        <span class="faq-chevron transition-transform duration-300 text-[#4A3E35] ml-3" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm md:text-base text-muted-dark leading-relaxed">
+                        <p class="pb-5">Es fundamental evitar la exposición directa al sol durante los primeros días, aplicar protector solar cada 3 horas, mantener la piel muy hidratada y evitar piscinas, saunas o maquillaje pesado por 24 a 48 horas según te indique en cabina.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl border-2 border-[#D8D1C7] overflow-hidden">
+                    <button onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 text-left flex justify-between items-center font-bold text-base text-black">
+                        <span>¿Con cuánta anticipación puedo reagendar mi cita si tengo un imprevisto?</span>
+                        <span class="faq-chevron transition-transform duration-300 text-[#4A3E35] ml-3" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="faq-answer px-5 text-sm md:text-base text-muted-dark leading-relaxed">
+                        <p class="pb-5">Por favor avísame con al menos 24 horas de anticipación para mover tu espacio sin inconvenientes y conservar tu abono intacto para la nueva fecha.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociales y Contacto -->
+    <section class="py-24 px-8 bg-white text-center border-t border-[#D8D1C7]">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl serif italic mb-4">¡Contáctame y Sígueme en Redes!</h2>
+            <p class="text-base text-description mb-12 font-medium italic">
+                Agenda tu valoración, resuelve tus dudas y descubre consejos diarios de cuidado facial.
+            </p>
+            
+            <!-- Canales Directos: WhatsApp y Correo -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <a href="https://api.whatsapp.com/send?phone=573168515883&text=Hola%20Heidy%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita." target="_blank" rel="noopener noreferrer" class="bg-[#F7F5F2] p-6 border-2 border-[#D8D1C7] hover:border-[#4A3E35] transition-all rounded-xl shadow-sm flex flex-col items-center justify-center group">
+                    <span class="text-xs uppercase tracking-[0.2em] text-[#4A3E35] font-bold mb-2">Línea de Atención WhatsApp</span>
+                    <div class="flex items-center gap-3 text-black font-bold text-lg group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-[#4A3E35] fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.892 1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        <span>+57 316 851 5883</span>
+                    </div>
+                </a>
+
+                <a href="mailto:hv.cosmetologa@gmail.com" class="bg-[#F7F5F2] p-6 border-2 border-[#D8D1C7] hover:border-[#4A3E35] transition-all rounded-xl shadow-sm flex flex-col items-center justify-center group">
+                    <span class="text-xs uppercase tracking-[0.2em] text-[#4A3E35] font-bold mb-2">Correo Electrónico</span>
+                    <div class="flex items-center gap-3 text-black font-bold text-base sm:text-lg group-hover:scale-105 transition-transform break-all">
+                        <svg class="w-5 h-5 text-[#4A3E35] shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span>hv.cosmetologa@gmail.com</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Redes Sociales -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                <a href="https://www.instagram.com/heidyvargas.skin?knvt=OXM2amxyMXpvOWI1" target="_blank" rel="noopener noreferrer" class="social-button w-full sm:w-auto bg-white shadow-sm">
+                    <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    @heidyvargas.skin
+                </a>
+                <a href="https://www.tiktok.com/@heidyvargas.skin" target="_blank" rel="noopener noreferrer" class="social-button w-full sm:w-auto bg-white shadow-sm">
+                    <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-4.17.07-8.33.07-12.5z"/></svg>
+                    @heidyvargas.skin
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="py-20 px-8 bg-[#F7F5F2] text-center border-t border-[#D8D1C7]">
+        <h2 class="text-4xl serif italic mb-6">Heidy</h2>
+        <div class="text-sm text-muted-dark space-y-2 mb-8 font-medium">
+            <p>WhatsApp: <a href="https://api.whatsapp.com/send?phone=573168515883" target="_blank" rel="noopener noreferrer" class="underline hover:text-black">+57 316 851 5883</a></p>
+            <p>Correo: <a href="mailto:hv.cosmetologa@gmail.com" class="underline hover:text-black">hv.cosmetologa@gmail.com</a></p>
+        </div>
+        <p class="text-xs uppercase tracking-[0.4em] text-black font-bold">Cúcuta, Colombia · 2026</p>
+    </footer>
+
+    <script>
+        let fontScaleLevel = 0; // 0 = Normal (100%), 1 = Grande (115%), 2 = Extra Grande (130%)
+        function toggleFontSize() {
+            fontScaleLevel = (fontScaleLevel + 1) % 3;
+            const label = document.getElementById('font-size-label');
+            if (fontScaleLevel === 0) {
+                document.documentElement.style.setProperty('--font-scale', '1');
+                label.textContent = 'Letra: Normal (A+)';
+            } else if (fontScaleLevel === 1) {
+                document.documentElement.style.setProperty('--font-scale', '1.15');
+                label.textContent = 'Letra: Grande (A++)';
+            } else {
+                document.documentElement.style.setProperty('--font-scale', '1.3');
+                label.textContent = 'Letra: Extra (Restaurar)';
+            }
+        }
+
+        function formatCOP(num) {
+            return '$ ' + num.toLocaleString('es-CO');
+        }
+
+        function showCategory(categoryId) {
+            document.querySelectorAll('.service-category').forEach(cat => cat.classList.add('hidden'));
+            document.getElementById('cat-' + categoryId).classList.remove('hidden');
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+                tab.setAttribute('aria-selected', 'false');
+            });
+            const activeTab = document.getElementById('tab-' + categoryId);
+            activeTab.classList.add('active');
+            activeTab.setAttribute('aria-selected', 'true');
+            
+            triggerSparkles(18);
+
+            if(window.innerWidth < 768) {
+                const element = document.getElementById('menu');
+                window.scrollTo({
+                    top: element.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function triggerSparkles(count = 35) {
+            const container = document.getElementById('sparkle-container');
+            if (!container) return;
+
+            const colors = [
+                'radial-gradient(circle, #fff 15%, #B89B72 65%, transparent 100%)',
+                'radial-gradient(circle, #fff 15%, #D2C4B5 65%, transparent 100%)'
+            ];
+
+            for (let i = 0; i < count; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                
+                const size = Math.random() * 6 + 3.5;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 1.6 + 1;
+                const fall = Math.random() * 150 + 80;
+
+                sparkle.style.background = colors[i % colors.length];
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.left = `${left}vw`;
+                sparkle.style.top = `${Math.random() * 30}vh`;
+                sparkle.style.setProperty('--duration', `${duration}s`);
+                sparkle.style.setProperty('--fall', `${fall}px`);
+
+                container.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), duration * 1000);
+            }
+        }
+
+        const quizData = {
+            facial: {
+                title: "¿Qué sensación predomina en tu rostro?",
+                options: [
+                    {
+                        label: "Poros obstruidos, brillo o puntos negros",
+                        recTitle: "Limpieza profunda avanzada",
+                        recPrice: "$ 60.000",
+                        recDesc: "Higiene profunda y detallada para purificar poros, equilibrar el sebo y devolverle frescura inmediata a tu rostro."
+                    },
+                    {
+                        label: "Piel opaca, cansada o con falta de vitalidad",
+                        recTitle: "Combo Luminosidad Anti-Edad",
+                        recPrice: "$ 90.000",
+                        recDesc: "Combina limpieza con ampolla nutritiva + porcelanización para pulir, iluminar y rejuvenecer al instante."
+                    },
+                    {
+                        label: "Piel sensible, deshidratada o con rojeces",
+                        recTitle: "Hidratación + velo avanzado",
+                        recPrice: "$ 65.000",
+                        recDesc: "Efecto calmante, descongestivo y reparador intenso para devolver la suavidad y confort a tu barrera cutánea."
+                    }
+                ]
+            },
+            manchas: {
+                title: "¿Cuál es tu prioridad principal en este momento?",
+                options: [
+                    {
+                        label: "Atenuar manchas solares u hormonales (Melasma)",
+                        recTitle: "Melasma / Melasma avanzado",
+                        recPrice: "$ 85.000 - $ 90.000",
+                        recDesc: "Protocolo despigmentante progresivo diseñado para unificar el tono de tu piel y atenuar manchas rebeldes con seguridad."
+                    },
+                    {
+                        label: "Controlar brotes activos y grasa",
+                        recTitle: "Acné activo",
+                        recPrice: "$ 70.000",
+                        recDesc: "Tratamiento seborregulador y desinflamatorio que ayuda a calmar brotes y prevenir marcas futuras."
+                    },
+                    {
+                        label: "Suavizar líneas de expresión y dar firmeza",
+                        recTitle: "Líneas de expresión",
+                        recPrice: "$ 75.000",
+                        recDesc: "Estimula la producción natural de colágeno y rellena líneas finas de deshidratación gestual."
+                    }
+                ]
+            },
+            mirada: {
+                title: "¿Qué detalle te gustaría realzar hoy?",
+                options: [
+                    {
+                        label: "Mirada cansada, párpados caídos y piel deshidratada",
+                        recTitle: "Combo Reafirmante",
+                        recPrice: "$ 110.000",
+                        recDesc: "Une limpieza + hidratación facial con levantamiento de párpados para abrir, tonificar y refrescar toda tu expresión."
+                    },
+                    {
+                        label: "Ojeras oscuras o marcadas",
+                        recTitle: "Ojeras (Micropunción)",
+                        recPrice: "$ 58.000",
+                        recDesc: "Revitalización profunda del contorno ocular para atenuar pigmentación y devolver descanso a tu mirada."
+                    },
+                    {
+                        label: "Labios resecos o con pérdida de volumen",
+                        recTitle: "Hidratación Profunda de Labios",
+                        recPrice: "$ 45.000",
+                        recDesc: "Protocolo intensivo que repara grietas, aporta suavidad sedosa y un efecto de volumen natural."
+                    }
+                ]
+            },
+            cuerpo: {
+                title: "¿Qué experiencia corporal estás buscando?",
+                options: [
+                    {
+                        label: "Liberar estrés profundo de pies a cabeza",
+                        recTitle: "Masaje Relajante Completo (2 horas)",
+                        recPrice: "$ 100.000",
+                        recDesc: "Dos horas de desconexión total combinando masaje relajante y terapias alternativas según tu necesidad."
+                    },
+                    {
+                        label: "Aliviar tensión puntual en espalda o piernas",
+                        recTitle: "Masaje Espalda o Piernas Cansadas",
+                        recPrice: "$ 65.000",
+                        recDesc: "Alivio focalizado de contracturas, pesadez muscular y estrés acumulado diario."
+                    },
+                    {
+                        label: "Mejorar apariencia de estrías o zonas oscuras",
+                        recTitle: "Estrías con Micropunción / Ácido",
+                        recPrice: "$ 40.000 - $ 50.000",
+                        recDesc: "Regeneración celular controlada que estimula colágeno y elastina para suavizar la textura de la piel."
+                    }
+                ]
+            }
+        };
+
+        function selectQuizZone(zone) {
+            const data = quizData[zone];
+            document.getElementById('quiz-q2-title').innerText = data.title;
+            const container = document.getElementById('quiz-q2-options');
+            container.innerHTML = '';
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'p-5 rounded-xl border-2 border-[#D8D1C7] hover:border-[#4A3E35] hover:bg-[#F7F5F2] transition-all text-left font-semibold text-base text-black flex justify-between items-center';
+                btn.innerHTML = `<span>${opt.label}</span> <span class="text-[#4A3E35] font-bold ml-3">&rarr;</span>`;
+                btn.onclick = () => showQuizResult(opt);
+                container.appendChild(btn);
+            });
+
+            document.getElementById('quiz-step-1').classList.add('hidden');
+            document.getElementById('quiz-step-2').classList.remove('hidden');
+        }
+
+        function showQuizResult(opt) {
+            document.getElementById('quiz-res-title').innerText = opt.recTitle;
+            document.getElementById('quiz-res-price').innerText = opt.recPrice;
+            document.getElementById('quiz-res-desc').innerText = opt.recDesc;
+
+            const msg = encodeURIComponent(`Hola Heidy, hice el test de piel en tu catálogo y me recomendó: *${opt.recTitle}* (${opt.recPrice}). ¡Me encantaría agendarlo!`);
+            document.getElementById('quiz-res-wa').href = `https://api.whatsapp.com/send?phone=573168515883&text=${msg}`;
+
+            document.getElementById('quiz-step-2').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            triggerSparkles(25);
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-step-2').classList.add('hidden');
+            document.getElementById('quiz-step-1').classList.remove('hidden');
+        }
+
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isOpen = item.classList.toggle('open');
+            button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        let selectedServices = [];
+
+        function toggleServiceInQuote(name, price, btnElement) {
+            const idx = selectedServices.findIndex(item => item.name === name);
+            if (idx > -1) {
+                selectedServices.splice(idx, 1);
+                if (btnElement) {
+                    btnElement.classList.remove('added');
+                    btnElement.innerText = '+ Agregar';
+                }
+            } else {
+                selectedServices.push({ name, price: parseInt(price, 10) });
+                if (btnElement) {
+                    btnElement.classList.add('added');
+                    btnElement.innerText = '✓ Agregado';
+                }
+                triggerSparkles(12);
+            }
+            updateQuoteUI();
+        }
+
+        function updateQuoteUI() {
+            const bar = document.getElementById('quote-bar');
+            const countEl = document.getElementById('quote-count');
+            const totalEl = document.getElementById('quote-total');
+            const depositEl = document.getElementById('quote-deposit');
+            const directWa = document.getElementById('quote-direct-wa');
+
+            if (selectedServices.length === 0) {
+                bar.classList.add('translate-y-full');
+                return;
+            }
+
+            bar.classList.remove('translate-y-full');
+            const total = selectedServices.reduce((sum, item) => sum + item.price, 0);
+            const deposit = Math.round(total * 0.3);
+
+            countEl.innerText = selectedServices.length;
+            totalEl.innerText = formatCOP(total);
+            depositEl.innerText = formatCOP(deposit);
+
+            const listText = selectedServices.map(s => `• ${s.name} (${formatCOP(s.price)})`).join('\n');
+            const waText = encodeURIComponent(`Hola Heidy, armé mi sesión personalizada en tu catálogo:\n\n${listText}\n\n*Total:* ${formatCOP(total)}\n*Abono 30%:* ${formatCOP(deposit)}\n\n¿Qué disponibilidad tienes?`);
+            const waUrl = `https://api.whatsapp.com/send?phone=573168515883&text=${waText}`;
+            
+            directWa.href = waUrl;
+            document.getElementById('modal-quote-wa-btn').href = waUrl;
+            document.getElementById('modal-quote-total').innerText = formatCOP(total);
+            document.getElementById('modal-quote-deposit').innerText = formatCOP(deposit);
+
+            const listContainer = document.getElementById('quote-items-list');
+            listContainer.innerHTML = '';
+            selectedServices.forEach(s => {
+                const row = document.createElement('div');
+                row.className = 'py-3 flex justify-between items-center text-sm';
+                row.innerHTML = `
+                    <span class="font-semibold text-black pr-2">${s.name}</span>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="font-bold text-black">${formatCOP(s.price)}</span>
+                        <button onclick="removeFromModal('${s.name.replace(/'/g, "\\'")}')" aria-label="Eliminar ${s.name}" class="text-red-600 hover:text-red-800 font-bold text-lg px-1">&times;</button>
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+
+        function removeFromModal(name) {
+            const btn = document.querySelector(`.add-quote-btn[data-service="${name}"]`);
+            toggleServiceInQuote(name, 0, btn);
+            if (selectedServices.length === 0) {
+                closeQuoteDrawer();
+            }
+        }
+
+        function clearQuote() {
+            selectedServices = [];
+            document.querySelectorAll('.add-quote-btn').forEach(b => {
+                b.classList.remove('added');
+                b.innerText = '+ Agregar';
+            });
+            updateQuoteUI();
+            closeQuoteDrawer();
+        }
+
+        function openQuoteDrawer() {
+            document.getElementById('quote-modal').classList.remove('hidden');
+        }
+
+        function closeQuoteDrawer(event) {
+            if (!event || event.target.id === 'quote-modal') {
+                document.getElementById('quote-modal').classList.add('hidden');
+            }
+        }
+
+        function setupServiceClickHandlers() {
+            const cards = document.querySelectorAll('.service-card, .combo-card');
+            
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name') || 'Tratamiento Estético';
+                const price = card.getAttribute('data-price') || '0';
+
+                const footerRow = document.createElement('div');
+                footerRow.className = 'flex items-center justify-between mt-4 pt-3 border-t border-[#D8D1C7]/80';
+
+                const hint = document.createElement('span');
+                hint.className = 'text-xs uppercase tracking-wider text-[#4A3E35] font-bold';
+                hint.innerHTML = '💬 Ver info / WhatsApp';
+
+                const addBtn = document.createElement('button');
+                addBtn.type = 'button';
+                addBtn.className = 'add-quote-btn';
+                addBtn.setAttribute('data-service', name);
+                addBtn.setAttribute('aria-label', `Agregar ${name} a mi cotización`);
+                addBtn.innerText = '+ Agregar';
+                addBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    toggleServiceInQuote(name, price, addBtn);
+                };
+
+                footerRow.appendChild(hint);
+                footerRow.appendChild(addBtn);
+                card.appendChild(footerRow);
+
+                card.addEventListener('click', () => {
+                    const priceText = formatCOP(parseInt(price, 10));
+                    const descEl = card.querySelector('p.italic, ul');
+                    const desc = descEl ? descEl.innerText.replace(/\n/g, ' · ').trim() : 'Protocolo personalizado según las necesidades de tu piel.';
+
+                    openServiceModal(name, priceText, desc, price, addBtn);
+                });
+            });
+        }
+
+        function openServiceModal(title, priceText, desc, rawPrice, cardBtnRef) {
+            document.getElementById('modal-service-title').innerText = title;
+            document.getElementById('modal-service-price').innerText = priceText;
+            document.getElementById('modal-service-desc').innerText = desc;
+
+            const message = encodeURIComponent(`Hola Heidy, estuve viendo tu catálogo y me gustaría pedir más información sobre el servicio: *${title}* (${priceText}).`);
+            document.getElementById('modal-whatsapp-link').href = `https://api.whatsapp.com/send?phone=573168515883&text=${message}`;
+
+            const modalAddBtn = document.getElementById('modal-add-quote-btn');
+            const alreadyIn = selectedServices.some(s => s.name === title);
+            modalAddBtn.innerText = alreadyIn ? '✓ Ya está en tu cotización' : '+ Agregar a mi cotización';
+            modalAddBtn.onclick = () => {
+                toggleServiceInQuote(title, rawPrice, cardBtnRef);
+                closeServiceModal();
+            };
+
+            document.getElementById('service-modal').classList.remove('hidden');
+        }
+
+        function closeServiceModal(event) {
+            if (!event || event.target.id === 'service-modal') {
+                document.getElementById('service-modal').classList.add('hidden');
+            }
+        }
+
+        let isPlaying = false;
+        let lofiLoop = null;
+        let melodyLoop = null;
+        let synth = null;
+        let bellSynth = null;
+        let noise = null;
+
+        async function initLofiAudio() {
+            await Tone.start();
+            
+            const filter = new Tone.Filter(1600, "lowpass").toDestination();
+            const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).connect(filter);
+            
+            synth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "sine" },
+                envelope: { attack: 0.3, decay: 1.2, sustain: 0.5, release: 1.8 }
+            }).connect(reverb);
+            synth.volume.value = -13;
+
+            bellSynth = new Tone.Synth({
+                oscillator: { type: "triangle" },
+                envelope: { attack: 0.05, decay: 0.6, sustain: 0.1, release: 1.2 }
+            }).connect(reverb);
+            bellSynth.volume.value = -18;
+
+            noise = new Tone.Noise("pink");
+            const noiseFilter = new Tone.Filter(600, "lowpass").toDestination();
+            noise.connect(noiseFilter);
+            noise.volume.value = -36;
+
+            const chords = [
+                ["C4", "E4", "G4", "B4", "D5"],
+                ["A3", "C4", "E4", "G4", "B4"],
+                ["F4", "A4", "C5", "E5"],
+                ["G4", "B4", "D5", "F#5"]
+            ];
+            const notes = ["E5", "G5", "B5", "D6", "C6", "A5", "G5", "E5"];
+            let chordStep = 0;
+            let noteStep = 0;
+
+            lofiLoop = new Tone.Loop((time) => {
+                synth.triggerAttackRelease(chords[chordStep % chords.length], "1m", time);
+                chordStep++;
+            }, "1m");
+
+            melodyLoop = new Tone.Loop((time) => {
+                if (noteStep % 2 === 0 || noteStep % 5 === 0) {
+                    bellSynth.triggerAttackRelease(notes[noteStep % notes.length], "8n", time);
+                }
+                noteStep++;
+            }, "4n");
+
+            Tone.Transport.bpm.value = 84;
+        }
+
+        async function toggleLofiMusic() {
+            const label = document.getElementById('music-label');
+            const icon = document.getElementById('music-icon');
+
+            try {
+                if (!synth) {
+                    await initLofiAudio();
+                }
+
+                if (!isPlaying) {
+                    Tone.Transport.start();
+                    lofiLoop.start(0);
+                    melodyLoop.start(0);
+                    noise.start();
+                    isPlaying = true;
+                    label.textContent = "Pausar Melodía";
+                    icon.textContent = "⏸️";
+                } else {
+                    Tone.Transport.pause();
+                    noise.stop();
+                    isPlaying = false;
+                    label.textContent = "Melodía Spa";
+                    icon.textContent = "🎵";
+                }
+            } catch (e) {
+                console.error("Error al iniciar audio:", e);
+            }
+        }
+
+        function handleFirstInteraction() {
+            if (!isPlaying && !synth) {
+                toggleLofiMusic();
+            }
+            document.removeEventListener('click', handleFirstInteraction);
+            document.removeEventListener('touchstart', handleFirstInteraction);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            triggerSparkles(45);
+            setupServiceClickHandlers();
+            document.addEventListener('click', handleFirstInteraction, { once: true });
+            document.addEventListener('touchstart', handleFirstInteraction, { once: true });
+        });
+    </script>
+</body>
+</html>
