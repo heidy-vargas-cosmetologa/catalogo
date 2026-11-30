@@ -1,0 +1,418 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heidy | Catálogo de Belleza &amp; Bienestar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --greige: #7A6858;
+            --greige-dark: #4A3E35;
+            --beige-soft: #F7F5F2;
+            --beige-border: #D8D1C7;
+            --champagne: #B89B72;
+            --stone-gray: #EAE7E1;
+            --font-scale: 1;
+        }
+
+        html {
+            font-size: calc(16px * var(--font-scale));
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            scroll-behavior: smooth;
+            padding-bottom: 95px;
+            line-height: 1.65;
+        }
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+            color: #000000;
+        }
+        .bg-custom-dark { background-color: #141312; }
+        
+        .text-price { 
+            color: #000000; 
+            font-weight: 700; 
+            font-family: 'Montserrat', sans-serif; 
+            white-space: nowrap; 
+        }
+
+        /* Alto contraste para lectura cómoda */
+        .text-description { color: #1F1D1B; font-weight: 500; }
+        .text-muted-dark { color: #36322F; }
+        
+        .fade-in {
+            animation: fadeIn 0.7s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cinta editorial en movimiento (Marquee) */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background-color: var(--beige-soft);
+            border-top: 1px solid var(--beige-border);
+            border-bottom: 1px solid var(--beige-border);
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marqueeAnim 28s linear infinite;
+        }
+        @keyframes marqueeAnim {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Tarjetas de servicios y combos */
+        .service-card {
+            transition: all 0.3s ease;
+            border-bottom: 1.5px solid var(--beige-border);
+            cursor: pointer;
+            position: relative;
+        }
+        .service-card:hover, .service-card:focus-within {
+            background-color: var(--beige-soft);
+        }
+
+        .combo-card {
+            border: 1.5px solid var(--beige-border);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            background-color: #ffffff;
+            cursor: pointer;
+            position: relative;
+        }
+        .combo-card:hover, .combo-card:focus-within {
+            transform: translateY(-4px);
+            border-color: var(--greige-dark);
+            box-shadow: 0 10px 25px rgba(74, 62, 53, 0.1);
+        }
+
+        /* Tarjeta VIP Cumpleaños con reflejo sutil */
+        .vip-card {
+            background: linear-gradient(135deg, #ffffff 0%, var(--beige-soft) 55%, var(--stone-gray) 100%);
+            border: 2px solid var(--champagne);
+            position: relative;
+            overflow: hidden;
+        }
+        .vip-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(25deg);
+            animation: shimmerVip 6s infinite;
+            pointer-events: none;
+        }
+        @keyframes shimmerVip {
+            0% { left: -60%; }
+            35% { left: 130%; }
+            100% { left: 130%; }
+        }
+
+        /* Estilos para destellos de brillo */
+        #sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .sparkle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim var(--duration) ease-out forwards;
+        }
+        @keyframes sparkleAnim {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+            50% { opacity: 1; }
+            100% { transform: translateY(var(--fall)) scale(1.2) rotate(180deg); opacity: 0; }
+        }
+
+        /* Pestañas de categoría */
+        .category-tab {
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            color: #4A4541;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+        .category-tab.active {
+            color: #000000;
+            font-weight: 700;
+        }
+        .category-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background-color: var(--greige-dark);
+        }
+
+        .promo-tag {
+            background: var(--greige-dark);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 26px;
+            border: 1.5px solid #1a1a1a;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+        }
+        .social-button:hover {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        /* Botón principal en Topo / Greige Editorial */
+        .whatsapp-primary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--greige-dark);
+            color: #ffffff;
+            padding: 15px 28px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(74, 62, 53, 0.25);
+            cursor: pointer;
+        }
+        .whatsapp-primary-button:hover {
+            background-color: #2E2620;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 62, 53, 0.35);
+        }
+
+        /* Botón de agregar al cotizador */
+        .add-quote-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            border: 1.5px solid var(--greige-dark);
+            color: var(--greige-dark);
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .add-quote-btn:hover {
+            background-color: var(--beige-soft);
+        }
+        .add-quote-btn.added {
+            background-color: var(--greige-dark);
+            color: #ffffff;
+            border-color: var(--greige-dark);
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            background-color: var(--greige-dark);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Acordeón Preguntas Frecuentes */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 320px;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Focus visible para accesibilidad con teclado */
+        button:focus-visible, a:focus-visible {
+            outline: 3px solid var(--champagne);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Contenedor de destellos -->
+    <div id="sparkle-container" aria-hidden="true"></div>
+
+    <!-- Control de Accesibilidad Visual (Agrandar / Restablecer Letra) -->
+    <button id="font-size-toggle" onclick="toggleFontSize()" aria-label="Cambiar tamaño de letra para facilitar la lectura" class="fixed top-5 left-5 z-40 bg-white/95 text-black px-4 py-2.5 rounded-full shadow-md flex items-center gap-2 text-xs uppercase tracking-wider font-bold hover:bg-[#1a1a1a] hover:text-white transition-all border-2 border-[#4A3E35] backdrop-blur-md">
+        <span aria-hidden="true">👁️</span>
+        <span id="font-size-label">Letra: Normal (A+)</span>
+    </button>
+
+    <!-- Control flotante de música Lo-Fi -->
+    <button id="lofi-toggle" onclick="toggleLofiMusic()" aria-label="Reproducir o pausar melodía relajante" class="fixed top-5 right-5 z-40 bg-white/95 text-black px-4 py-2.5 rounded-full shadow-md flex items-center gap-2 text-xs uppercase tracking-wider font-bold hover:bg-[#1a1a1a] hover:text-white transition-all border border-[#D8D1C7] backdrop-blur-md">
+        <span id="music-icon" aria-hidden="true">🎵</span>
+        <span id="music-label">Melodía Spa</span>
+    </button>
+
+    <!-- Barra flotante inferior del Cotizador ("Arma tu Sesión") -->
+    <div id="quote-bar" role="region" aria-label="Resumen de servicios seleccionados" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-[#D8D1C7] shadow-[0_-8px_25px_rgba(0,0,0,0.08)] px-5 py-3.5 transition-transform duration-300 translate-y-full">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="bg-[#4A3E35] text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center" id="quote-count">0</span>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-black">Tu Sesión Personalizada</p>
+                    <p class="text-sm text-muted-dark font-medium">Total: <strong id="quote-total" class="text-black">$ 0</strong> <span class="text-xs text-[#4A3E35] font-bold">(Abono 30%: <span id="quote-deposit">$ 0</span>)</span></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openQuoteDrawer()" class="text-xs uppercase tracking-wider font-bold px-4 py-2.5 rounded-full border-2 border-black hover:bg-[#F7F5F2] transition-colors">
+                    Ver Detalle
+                </button>
+                <a id="quote-direct-wa" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-primary-button !py-2.5 !px-5 !text-xs">
+                    Agendar Selección
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle del Cotizador -->
+    <div id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-heading" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs" onclick="closeQuoteDrawer(event)">
+        <div class="bg-white max-w-md w-full p-7 rounded-2xl shadow-2xl border-2 border-[#D8D1C7] relative fade-in" onclick="event.stopPropagation()">
+            <button onclick="closeQuoteDrawer()" aria-label="Cerrar ventana de resumen" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold w-9 h-9 flex items-center justify-center rounded-full">&times;</button>
+            <span class="text-xs uppercase tracking-[0.2em] text-[#4A3E35] font-bold block mb-1">Resumen de Bienestar</span>
+            <h3 id="quote-modal-heading" class="text-2xl serif italic mb-4 text-black">Tu Sesión a Medida</h3>
+            
+            <div id="quote-items-list" class="divide-y divide-gray-200 max-h-60 overflow-y-auto mb-5 text-left">
+                <!-- Items dinámicos -->
+            </div>
+
+            <div class="bg-[#F7F5F2] p-4 rounded-xl border border-[#D8D1C7] mb-6 space-y-2 text-base">
+                <div class="flex justify-between font-bold text-black">
+                    <span>Inversión Total:</span>
+                    <span id="modal-quote-total">$ 0</span>
+                </div>
+                <div class="flex justify-between text-sm text-[#4A3E35] font-bold">
+                    <span>Abono para reservar (30%):</span>
+                    <span id="modal-quote-deposit">$ 0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <a id="modal-quote-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-primary-button w-full">
+                    Enviar mi selección por WhatsApp
+                </a>
+                <button onclick="clearQuote()" class="text-xs text-gray-700 hover:text-black underline py-1.5 font-semibold">
+                    Vaciar selección
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de consulta rápida por servicio individual -->
+    <div id="service-modal" role="dialog" aria-modal="true" aria-labelledby="modal-service-title" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs transition-opacity" onclick="closeServiceModal(event)">
+        <div class="bg-white max-w-md w-full p-8 rounded-2xl shadow-2xl border-2 border-[#D8D1C7] relative text-center fade-in" onclick="event.stopPropagation()">
+            <button onclick="closeServiceModal()" aria-label="Cerrar detalles del servicio" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold w-9 h-9 flex items-center justify-center rounded-full">&times;</button>
+            <span class="text-xs uppercase tracking-[0.25em] text-[#4A3E35] font-bold block mb-2">Consulta Directa</span>
+            <h3 id="modal-service-title" class="text-2xl serif italic mb-2 text-black">Nombre del Servicio</h3>
+            <p id="modal-service-price" class="text-xl font-bold text-black mb-4">$ 0</p>
+            <p id="modal-service-desc" class="text-base text-description mb-8 leading-relaxed">Descripción del servicio seleccionado.</p>
+            
+            <div class="flex flex-col gap-3">
+                <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-primary-button w-full">
+                    <svg class="w-5 h-5 fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.892 1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Pedir más información
+                </a>
+                <button id="modal-add-quote-btn" class="text-xs uppercase tracking-widest font-bold py-3.5 px-6 rounded-full border-2 border-black hover:bg-black hover:text-white transition-all">
+                    + Agregar a mi cotización
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encabezado / Portada -->
+    <header class="min-h-[82vh] flex flex-col justify-center items-center text-center p-8 pt-24 bg-gradient-to-b from-[#F7F5F2] via-white to-white relative">
+        <div class="fade-in">
+            <span class="uppercase tracking-[0.4em] text-xs mb-6 block text-[#4A3E35] font-bold">Cúcuta · Estudio Privado</span>
+            <h1 class="text-7xl md:text-9xl mb-4 font-light tracking-tighter italic">Heidy</h1>
+            <p class="text-2xl serif text-black italic">Cosmetóloga Profesional</p>
+            <div class="w-16 h-[2px] bg-[#B89B72] my-8 mx-auto"></div>
+            <p class="max-w-lg mx-auto text-base leading-relaxed text-description px-4">
+                Tratamientos personalizados que potencian tu belleza natural con seguridad, armonía y confianza profesional.
+            </p>
+            
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="text-xs uppercase tracking-[0.2em] border-2 border-black px-8 py-4 rounded-full font-bold hover:bg-black hover:text-white transition-all">Explorar Catálogo</a>
+                <a href="#diagnostico" class="whatsapp-primary-button">
+                    ✨ Test: ¿Qué necesita mi piel?
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cinta Editorial Animada (Marquee) -->
+    <div class="marquee-container py-3.5" aria-hidden="true">
+        <div class="marquee-content text-xs uppercase tracking-[0.3em] font-bold text-[#4A3E35]">
+            <span>Cuidado Personalizado &nbsp;✦&nbsp; Protocolos a Medida &nbsp;✦&nbsp; Piel Radiante &nbsp;✦&nbsp; Cúcuta, Colombia &nbsp;✦&nbsp; Bienestar Integral &nbsp;✦&nbsp; Hidratación Profunda &nbsp;✦&nbsp; </span>
+            <span>Cuidado Personalizado &nbsp;✦&nbsp; Protocolos a Medida &nbsp;✦&nbsp; Piel Radiante &nbsp;✦&nbsp; Cúcuta, Colombia &nbsp;✦&nbsp; Bienestar Integral &nbsp;✦&nbsp; Hidratación Profunda &nbsp;✦&nbsp; </span>
+        </div>
+    </div>
+
+    <!-- Bienvenida -->
+    <section class="py-20 px-8 bg-custom-dark text-white text-center">
+        <div class="max-w-2xl mx-auto">
+            <span class="text-xs uppercase tracking-[0.35em] text-[#E5D9CC] block mb-4 font-semibold">Tu Espacio de Armonía</span>
+            <h2 class="text-3xl mb-8 serif italic text-white">Bienvenidos</h2>
+            <p class="text-base text-gray-100 leading-loose font-normal">
+                Soy Heidy, cosmetóloga profesional con estudio privado en Cúcuta, Colombia. Mi pasión es ayudarte a cuidar tu piel con tratamientos personalizados que potencian tu belleza natural. Aquí encontrarás mis servicios, un test rápido para descubrir tu protocolo ideal y todo lo que necesitas para consentirte con confianza y seguridad.
+            </p>
+        </div>
+    </section>
+
+    <!-- DIAGNOSTICO INTERACTIVO DE PIEL -->
+    <section id="diagnostico" class="py-20 px-6 bg-[#F7F5F2] border-b border-[#D8D1C7]">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="text-xs uppercase tracking-[0.3em] text-[#4A3E35] font-bold block mb-2">Asesoría Personali
